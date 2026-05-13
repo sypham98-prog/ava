@@ -37,7 +37,9 @@ Options:
       --no-worker-threads  Don't use worker threads                    [boolean]
       --node-arguments     Additional Node.js arguments for launching worker
                            processes (specify as a single string)       [string]
+      --seed               Set the seed for randomized test order        [number]
   -s, --serial             Run tests serially                          [boolean]
+      --shuffle            Randomize test order within each test file   [boolean]
   -t, --tap                Generate TAP output                         [boolean]
   -T, --timeout            Set global timeout (milliseconds or human-readable,
                            e.g. 10s, 2m)                                [string]
@@ -145,6 +147,19 @@ test.only('boo will run but not exclusively', t => {
 	t.pass();
 });
 ```
+
+## Randomizing test order
+
+Use `--shuffle` to randomize the order in which concurrent tests start within each test file. Serial tests keep their declaration order.
+
+AVA reports the generated seed so you can reproduce the same randomized order:
+
+```console
+npx ava --shuffle
+npx ava --seed=12345
+```
+
+Providing `--seed` enables `--shuffle`.
 
 ## Running tests at specific line numbers
 
